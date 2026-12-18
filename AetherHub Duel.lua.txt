@@ -284,7 +284,7 @@ if not LPH_OBFUSCATED then
 	_G.__CrystalWaveSafeMode = waveSafeMode
 	do
 	local guiRootNames = {
-	"Eclipse_Panel", "EclipseHub", "CRYSTAL_Panel", "MoggedHub", "MentalistUI", "DashEffectGui", "CrystalAutoGrabBar", "VyloStealBar", "VyloTopStatus", "KYejuTopStatus",
+	"Eclipse_Panel", "EclipseHub", "CRYSTAL_Panel", "AetherHub", "MentalistUI", "DashEffectGui", "CrystalAutoGrabBar", "VyloStealBar", "VyloTopStatus", "KYejuTopStatus",
 	"CrystalLaggerGUI", "CrystalMobileUI",
 	"CrystalEnemyWidget",
 	}
@@ -608,9 +608,9 @@ if not LPH_OBFUSCATED then
 	local listeningBindBtn = nil
 	local listeningFeature = nil
 	local ControllerKeybinds = {}
-	_G.__MoggedBindCapture = nil
-	_G.__MoggedCancelBindCapture = nil
-	_G.__MoggedSetBackground = nil
+	_G.__AetherBindCapture = nil
+	_G.__AetherCancelBindCapture = nil
+	_G.__AetherSetBackground = nil
 	local listeningControllerButton, listeningControllerFeature = nil, nil
 	local _allBindBtns = {}
 	local _featureToggleMap = {}
@@ -652,7 +652,7 @@ if not LPH_OBFUSCATED then
 			image.Position = UDim2.fromScale(0, 0)
 	end
 	_G.__EclipseAddOriginalGui3Title = function(parent, panel)
-	if parent then parent.Text = string.upper(tostring(panel or "MOGGED")) end
+	if parent then parent.Text = string.upper(tostring(panel or "AETHER")) end
 	end
 	local function clampOffsetsInsideViewport(scaleX, offsetX, scaleY, offsetY, width, height, sizeScale)
 	local camera = workspace.CurrentCamera
@@ -1280,7 +1280,7 @@ toggleDefaults["Optimizer"] = true
 		lastSavedConfigData = data
 	elseif not saveWarningShown then
 		saveWarningShown = true
-		warn("Mogged: settings could not be written. Enable file read/write support for persistence between sessions.")
+		warn("Aether: settings could not be written. Enable file read/write support for persistence between sessions.")
 	end
 	end
 	local function saveConfig()
@@ -1292,7 +1292,7 @@ toggleDefaults["Optimizer"] = true
 	}
 	local appearanceData = HttpService:JSONEncode(appearance)
 	if appearanceData ~= lastSavedAppearanceData then
-		local saved = pcall(function() writefile("MoggedDuels_Appearance.json", appearanceData) end)
+		local saved = pcall(function() writefile("AetherHubDuel_Appearance.json", appearanceData) end)
 		if saved then lastSavedAppearanceData = appearanceData end
 	end
 	local fovData = HttpService:JSONEncode({enabled = toggleStates["Custom FOV"] == true, value = speedValues.FOV or 90})
@@ -1659,7 +1659,7 @@ toggleDefaults["Optimizer"] = true
         if not occupied then FeatureKeybinds["Bypass Aimbot"]=Enum.KeyCode.B end
     end
 	do
-		local ok, raw = pcall(function() return readfile("MoggedDuels_Appearance.json") end)
+		local ok, raw = pcall(function() return readfile("AetherHubDuel_Appearance.json") end)
 		if ok and type(raw) == "string" and raw ~= "" then
 			local decoded, prefs = pcall(function() return HttpService:JSONDecode(raw) end)
 			if decoded and type(prefs) == "table" then
@@ -1733,7 +1733,7 @@ toggleDefaults["Optimizer"] = true
 	local coreGui = game:GetService("CoreGui")
 	local previousVynx = Player.PlayerGui:FindFirstChild("VynxGui")
 	if previousVynx then previousVynx:Destroy() end
-	local existing = Player.PlayerGui:FindFirstChild("MentalistUI") or coreGui:FindFirstChild("MentalistUI") or Player.PlayerGui:FindFirstChild("MoggedHub") or coreGui:FindFirstChild("MoggedHub") or Player.PlayerGui:FindFirstChild("EclipseHub") or coreGui:FindFirstChild("EclipseHub") or Player.PlayerGui:FindFirstChild("CRYSTAL_Panel") or coreGui:FindFirstChild("CRYSTAL_Panel")
+	local existing = Player.PlayerGui:FindFirstChild("MentalistUI") or coreGui:FindFirstChild("MentalistUI") or Player.PlayerGui:FindFirstChild("AetherHub") or coreGui:FindFirstChild("AetherHub") or Player.PlayerGui:FindFirstChild("EclipseHub") or coreGui:FindFirstChild("EclipseHub") or Player.PlayerGui:FindFirstChild("CRYSTAL_Panel") or coreGui:FindFirstChild("CRYSTAL_Panel")
 	if existing then existing:Destroy() end
 	local ScreenGui = Instance.new("ScreenGui")
 	ScreenGui.Name = "MentalistUI"	ScreenGui.Enabled = false
@@ -2878,7 +2878,7 @@ if toggleStates["Anti Ragdoll"] then startAntiRagdoll() end
 	end
 	if isLocal then
 		-- Measure the entire invite at its actual font/size, with 8px side padding.
-		local invite = "discord.gg/gvY559sfx"
+		local invite = "https://discord.gg/yPUNrz7ZqS"
 		local width = 160
 		pcall(function()
 			local bounds = game:GetService("TextService"):GetTextSize(invite, 10, Enum.Font.Gotham, Vector2.new(10000, 1000))
@@ -4545,7 +4545,7 @@ _G.__CrystalTrackConn(RunService.PostSimulation:Connect(alwaysOnAntiFling))
 
 	local importedStealEngine
 	do
-        -- PNQJInp0 Auto Steal; existing Mogged bar is the only UI renderer.
+        -- PNQJInp0 Auto Steal; existing Aether bar is the only UI renderer.
         local localPlayer=Player
         local getTime,clamp,floor,huge,sqrt=tick,math.clamp,math.floor,math.huge,math.sqrt
         local CONFIG={STEAL_RANGE=tonumber(autoStealValues.Radius) or 65,AUTO_STEAL_ENABLED=false}
@@ -6361,7 +6361,7 @@ if toggleStates["Medusa Counter"] then
     -- Keep the selected engines in this execution's local scope; never fall back to old aimbots.
     local pnCombat={}
 	do
-        -- PNQJInp0 combat engines, hosted by the existing Mogged GUI.
+        -- PNQJInp0 combat engines, hosted by the existing Aether GUI.
         local localPlayer=Player
         local getTime=tick
         local carryController={}
@@ -7636,7 +7636,7 @@ end
             pcall(pnCombat.stopNormal)
             pcall(pnCombat.stopBypass)
             pendingAimbotStart=true
-            if not ok then warn("[Mogged] Bandz aimbot start failed: "..tostring(running)) end
+            if not ok then warn("[Aether] Bandz aimbot start failed: "..tostring(running)) end
             return false
         end
         do
@@ -11355,9 +11355,9 @@ end)()
 	_G.__CrystalQuickButtonsFrame = quickButtons
 	-- Persist independently of the main config debounce, including normalized
 	-- positions so layouts remain on-screen after a resolution/orientation change.
-	local quickLayout = {file = "MoggedDuels_MobileButtonPositions.json", data = {}}
+	local quickLayout = {file = "AetherHubDuel_MobileButtonPositions.json", data = {}}
 	do
-		local cached = _G.__MoggedMobileButtonPositions
+		local cached = _G.__AetherMobileButtonPositions
 		if type(cached) == "table" then quickLayout.data = cached end
 		pcall(function()
 			local decoded = HttpService:JSONDecode(readfile(quickLayout.file))
@@ -11427,13 +11427,13 @@ end)()
 				quickButtonPositions[button.Name] = {x=x,y=y}
 			end
 		end
-		_G.__MoggedMobileButtonPositions = quickLayout.data
+		_G.__AetherMobileButtonPositions = quickLayout.data
 		local ok = pcall(function()
 			writefile(quickLayout.file,HttpService:JSONEncode({version=1,buttons=quickLayout.data}))
 		end)
 		if not ok and not quickLayout.warned then
 			quickLayout.warned = true
-			warn("Mogged: mobile button positions are remembered for re-execution, but saving after leaving requires file read/write support.")
+			warn("Aether: mobile button positions are remembered for re-execution, but saving after leaving requires file read/write support.")
 		end
 	end
 	local function makeQuickButton(label, order, stableName)
@@ -11845,9 +11845,9 @@ end)()
 			if os.clock() - lastFire < 0.05 then return end   
 			lastFire = os.clock()
 			flashQuickBorder(button)   
-			if _G.__CrystalQuickDebug then print("[mogged hub] quick button fired: " .. tostring(button.Name)) end
+			if _G.__CrystalQuickDebug then print("[aether hub] quick button fired: " .. tostring(button.Name)) end
 			local ok, err = pcall(callback)
-			if not ok then warn("[mogged hub] quick button " .. tostring(button.Name) .. " failed: " .. tostring(err)) end
+			if not ok then warn("[aether hub] quick button " .. tostring(button.Name) .. " failed: " .. tostring(err)) end
 			if _G.__CrystalSyncQuickButtonStates then pcall(_G.__CrystalSyncQuickButtonStates) end
 		end
 		local function handleRelease(input)
@@ -11917,7 +11917,7 @@ end)()
 	elseif _G.CrystalTPDown then
 		pcall(_G.CrystalTPDown)
 	else
-		warn("[mogged hub] TP Down engine not available")
+		warn("[aether hub] TP Down engine not available")
 	end
 	end)
 	connectQuickButton(dropButton, function()
@@ -11994,7 +11994,7 @@ end)()
 	local function syncQuickButtonStates()
 	local showButtons = toggleStates["Show Buttons"] == true
 	if quickLast.show ~= showButtons then quickButtons.Visible = showButtons; quickLast.show = showButtons end
-    if _G.__MoggedRefreshMobileButtonList then _G.__MoggedRefreshMobileButtonList(showButtons) end
+    if _G.__AetherRefreshMobileButtonList then _G.__AetherRefreshMobileButtonList(showButtons) end
 	if not showButtons then return end
 	local aimbotOn = toggleStates["Aimbot"] == true
     local aimbotActive=aimbotOn and tonumber(_G.__aimbotEngineVersion)~=2 and pnCombat.normalRunning()
@@ -13551,17 +13551,16 @@ end)()
 	PingLabel.Visible = false
 	PingLabel.ZIndex = 13
 	end
-	local HEADER_LOGO_IMAGE = 87933396975742   
 	local title = Instance.new("TextLabel")
-	title.Position = UDim2.new(0, 98, 0, 8)
-	title.Size = UDim2.new(1, -146, 0, 22)
+	title.Position = UDim2.new(0, 14, 0, 10)
+	title.Size = UDim2.new(1, -56, 0, 26)
 	title.BackgroundTransparency = 1
-	title.Text = ""	title.TextColor3 = C.text
-	title.TextSize = 17
+	title.Text = "AETHERHUB DUEL"	title.TextColor3 = C.text
+	title.TextSize = 19
 	title.Font = Enum.Font.GothamBlack
 	title.TextXAlignment = Enum.TextXAlignment.Center
-	title.ZIndex = 11
-	title.Visible = false
+	title.ZIndex = 13
+	title.Visible = true
 	title.Parent = header
 	local headerLogo = Instance.new("ImageLabel")
 	headerLogo.Name = "HeaderLogo"	headerLogo.AnchorPoint = Vector2.new(0.5, 0)
@@ -13571,12 +13570,8 @@ end)()
 	headerLogo.BorderSizePixel = 0
 	headerLogo.ScaleType = Enum.ScaleType.Fit
 	headerLogo.ZIndex = 13
-	headerLogo.Image = "rbxthumb://type=Asset&id=" .. tostring(HEADER_LOGO_IMAGE) .. "&w=420&h=420"	headerLogo.Parent = header
-	task.delay(1.5, function()
-		if headerLogo.Parent and not headerLogo.IsLoaded then
-			headerLogo.Image = "rbxassetid://" .. tostring(HEADER_LOGO_IMAGE)
-		end
-	end)
+	headerLogo.Visible = false
+	headerLogo.Parent = header
 	local subtitle = Instance.new("TextLabel")
 	subtitle.Position = UDim2.new(0, 98, 0, 32)
 	subtitle.Size = UDim2.new(1, -146, 0, 14)
@@ -13623,7 +13618,7 @@ end)()
 	categoryPanel.Parent = inner
 	corner(categoryPanel, 12)
 	categoryPanel.Visible = false
-	title.Text = ""	title.Visible = false
+	title.Text = "AETHERHUB DUEL"	title.Visible = true
 	local bottomTabsH = isMobile and 38 or 44
 	local bottomTabs = Instance.new("Frame")
 	bottomTabs.Name = "BottomTabs"	bottomTabs.Size = UDim2.new(1, -12, 0, bottomTabsH)
@@ -14315,7 +14310,7 @@ end)()
 			_G["_CrystalHub_UI_BgIndex"] = bgIndex
 			if BgImage then BgImage.Image = backgroundIds[bgIndex] or "" end
 			if background then background.Image = backgroundIds[bgIndex] or "" end
-			if _G.__MoggedSetBackground then _G.__MoggedSetBackground(backgroundIds[bgIndex] or "") end
+			if _G.__AetherSetBackground then _G.__AetherSetBackground(backgroundIds[bgIndex] or "") end
 			if _G.__CrystalApplyCurtVisualTheme then pcall(_G.__CrystalApplyCurtVisualTheme, bgIndex) end
 			if type(_G.__CrystalApplyAutoStealBarTheme) == "function" then
 				pcall(_G.__CrystalApplyAutoStealBarTheme, bgIndex)
@@ -14356,13 +14351,13 @@ end)()
                 if _G.__CrystalSyncQuickButtonStates then _G.__CrystalSyncQuickButtonStates() end
             end)
         end
-        _G.__MoggedRefreshMobileButtonList=function(on)
+        _G.__AetherRefreshMobileButtonList=function(on)
             if list.Visible~=(on==true) then list.Visible=on==true end
         end
         local previous=FeaturePostToggle["Show Buttons"]
         FeaturePostToggle["Show Buttons"]=function(on)
             if previous then previous(on) end
-            _G.__MoggedRefreshMobileButtonList(on)
+            _G.__AetherRefreshMobileButtonList(on)
             if _G.__CrystalSyncQuickButtonStates then _G.__CrystalSyncQuickButtonStates() end
         end
     end
@@ -14653,7 +14648,7 @@ end)()
 			pending = nil
 			if old and refreshers[old.feature] then refreshers[old.feature]() end
 		end
-		_G.__MoggedBindCapture = function(input)
+		_G.__AetherBindCapture = function(input)
 			if not pending then return false end
 			-- Ignore the click/touch used to enter capture mode.
 			if os.clock() - pending.started < 0.15 then return true end
@@ -14733,7 +14728,7 @@ end)()
 			end)
 			refresh()
 		end
-		_G.__MoggedCancelBindCapture = cancelCapture
+		_G.__AetherCancelBindCapture = cancelCapture
 	end)()
 	local activeCategory = "Movement"	local updateSpeedsTabGlow   
 	local updateCombatTabGlow
@@ -14853,7 +14848,6 @@ end)()
 	refreshCategoryTextColors()
 	setTabPosition("Up")
 	if _G.__CrystalApplyCurtVisualTheme then pcall(_G.__CrystalApplyCurtVisualTheme, bgIndex) end
-	local OPEN_UI_ICON = 87933396975742   
 	local miniButton = Instance.new("TextButton")
 	keepOriginalText(miniButton)
 	miniButton.Name = "EclipseRestoreButton"	miniButton.Size = UDim2.fromOffset(OPEN_BTN_W, OPEN_BTN_H)
@@ -14868,8 +14862,8 @@ end)()
 	miniButton:SetAttribute("CurtThemeRole", "BgDark")
 	miniButton.BackgroundTransparency = 0
 	miniButton.BorderSizePixel = 0
-	miniButton.Text = ""	miniButton.TextColor3 = C.text
-	miniButton.TextSize = 11
+	miniButton.Text = "AETHER"	miniButton.TextColor3 = C.text
+	miniButton.TextSize = 14
 	miniButton.Font = Enum.Font.GothamBlack
 	miniButton.AutoButtonColor = false
 	miniButton.ClipsDescendants = true
@@ -14888,7 +14882,8 @@ end)()
 	miniIcon.BorderSizePixel = 0
 	miniIcon.ScaleType = Enum.ScaleType.Fit
 	miniIcon.ZIndex = 902
-	miniIcon.Image = "rbxthumb://type=Asset&id=" .. tostring(OPEN_UI_ICON) .. "&w=420&h=420"	Instance.new("UICorner", miniIcon).CornerRadius = UDim.new(0, 8)
+	miniIcon.Visible = false
+	Instance.new("UICorner", miniIcon).CornerRadius = UDim.new(0, 8)
 	miniIcon.Parent = miniButton
 	local miniScale = Instance.new("UIScale")
 	miniScale.Scale = 1
@@ -14961,11 +14956,6 @@ end)()
 		if os.clock() - lastMiniOpen < 0.35 then return end
 		lastMiniOpen = os.clock()
 		openPanelFromButton()
-	end)
-	task.delay(1.5, function()
-		if miniIcon.Parent and not miniIcon.IsLoaded then
-			miniIcon.Image = "rbxassetid://" .. tostring(OPEN_UI_ICON)
-		end
 	end)
 	do
 		-- Christmas candy-cane wraps (only shown on background 2 / CHRISTMAS)
@@ -15374,9 +15364,8 @@ end)()
 		if old then old:Destroy() end
 		local mobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
 		local CONFIG = {
-			Title = "Mogged Duels", Subtitle = "discord.gg/gvY559sfx",
+			Title = "AetherHub Duel", Subtitle = "https://discord.gg/yPUNrz7ZqS",
 			Size = mobile and UDim2.fromOffset(360, 540) or UDim2.fromOffset(480, 640),
-			ImageId = "rbxassetid://87933396975742",
 		}
 		local COLORS = {
 			Accent = Color3.fromRGB(255,255,255), Black = Color3.fromRGB(14,14,16),
@@ -15409,7 +15398,7 @@ end)()
 		local fitScale = 1
 		local guiPrefs = {scale=1, opacity=1, background=false}
 		pcall(function()
-			local loaded=HttpService:JSONDecode(readfile("MoggedDuels_VynxGui.json"))
+			local loaded=HttpService:JSONDecode(readfile("AetherHubDuel_VynxGui.json"))
 			if type(loaded)=="table" then
 				guiPrefs.scale=math.clamp(tonumber(loaded.scale) or 1,0.5,1.5)
 				guiPrefs.opacity=math.clamp(tonumber(loaded.opacity) or 1,0.2,1)
@@ -15417,7 +15406,7 @@ end)()
 			end
 		end)
 		local function saveGuiPrefs()
-			pcall(function() writefile("MoggedDuels_VynxGui.json",HttpService:JSONEncode(guiPrefs)) end)
+			pcall(function() writefile("AetherHubDuel_VynxGui.json",HttpService:JSONEncode(guiPrefs)) end)
 		end
 		main.BackgroundTransparency=1-guiPrefs.opacity
 		local backgroundImage=new("ImageLabel",{
@@ -15425,17 +15414,18 @@ end)()
 			Image=backgroundIds[bgIndex] or "",ImageTransparency=0.65,ScaleType=Enum.ScaleType.Crop,
 			Visible=guiPrefs.background,ZIndex=0,
 		},main)
-		_G.__MoggedSetBackground=function(id) backgroundImage.Image=id end
+		_G.__AetherSetBackground=function(id) backgroundImage.Image=id end
 		local openBtn = new("TextButton", {
 			Name = "OpenButton", Size = UDim2.fromOffset(148,44),
 			Position = UDim2.fromOffset(20,68), BackgroundColor3 = COLORS.Black,
-			BorderSizePixel = 0, Text = "", AutoButtonColor = false, ZIndex = 10,
+			BorderSizePixel = 0, Text = "AETHERHUB", TextColor3 = COLORS.White,
+			TextSize = 14, Font = Enum.Font.GothamBlack, AutoButtonColor = false, ZIndex = 10,
 		}, screenGui)
 		round(openBtn,22); outline(openBtn,0.55)
 		new("ImageLabel", {
 			AnchorPoint = Vector2.new(0.5,0.5), Position = UDim2.fromScale(0.5,0.5),
 			Size = UDim2.new(1,-12,1,-10), BackgroundTransparency = 1,
-			Image = CONFIG.ImageId, ScaleType = Enum.ScaleType.Crop, BorderSizePixel = 0, ZIndex = 11,
+			Visible = false, ScaleType = Enum.ScaleType.Crop, BorderSizePixel = 0, ZIndex = 11,
 		}, openBtn)
 		local titleBar = new("Frame", {Name="TitleBar", Size=UDim2.new(1,0,0,64), BackgroundTransparency=1, ZIndex=5, Active=true}, main)
 		local pic = new("ImageLabel", {
@@ -15524,7 +15514,7 @@ end)()
 		end
 		local function selectTab(id)
 			selected=id
-			if _G.__MoggedCancelBindCapture then _G.__MoggedCancelBindCapture() end
+			if _G.__AetherCancelBindCapture then _G.__AetherCancelBindCapture() end
 			for _,tab in ipairs(tabs) do
 				local active=tab.Id==id
 				tab.Page.Visible=active
@@ -15560,7 +15550,7 @@ end)()
 			on=on==true
 			if animating or (isOpen==on and not instant) then return end
 			animating=true
-			if not on and _G.__MoggedCancelBindCapture then _G.__MoggedCancelBindCapture() end
+			if not on and _G.__AetherCancelBindCapture then _G.__AetherCancelBindCapture() end
 			local center=openBtn.AbsolutePosition+openBtn.AbsoluteSize/2
 			if on then
 				main.Visible=true; openBtn.Visible=false
@@ -15683,7 +15673,7 @@ end)()
 		_G.__CrystalApplyCurtVisualTheme=applyShellTheme
 		applyShellTheme(bgIndex)
 		_G.__CrystalResetOpenButton=function() openBtn.Position=UDim2.fromOffset(20,68); fit() end
-		_G.__MoggedVynxGui=screenGui
+		_G.__AetherVynxGui=screenGui
 		-- Match the supplied GUI: start with only the draggable open button.
 		setOpen(false,true)
 	end)()
@@ -15709,7 +15699,7 @@ end)()
 	return keybindDisplayName(kc)
 	end
 	local function handleKeyInput(input, gameProcessed)
-	if _G.__MoggedBindCapture and _G.__MoggedBindCapture(input) then return end
+	if _G.__AetherBindCapture and _G.__AetherBindCapture(input) then return end
 	if listeningControllerButton and listeningControllerFeature then
 		if input.KeyCode == Enum.KeyCode.Escape then
 			local feature = listeningControllerFeature
@@ -16475,7 +16465,7 @@ end
 			end))
 		end
 		watchRoot(Panel)
-		if _G.__MoggedVynxGui then watchRoot(_G.__MoggedVynxGui) end
+		if _G.__AetherVynxGui then watchRoot(_G.__AetherVynxGui) end
 	end
 	ScreenGui.Enabled = true
 	task.defer(function()
