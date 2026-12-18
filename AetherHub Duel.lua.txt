@@ -284,7 +284,7 @@ if not LPH_OBFUSCATED then
 	_G.__CrystalWaveSafeMode = waveSafeMode
 	do
 	local guiRootNames = {
-	"Eclipse_Panel", "EclipseHub", "CRYSTAL_Panel", "AetherHub", "MentalistUI", "DashEffectGui", "CrystalAutoGrabBar", "VyloStealBar", "VyloTopStatus", "KYejuTopStatus",
+	"Eclipse_Panel", "EclipseHub", "CRYSTAL_Panel", "AetherHub", "MoggedHub", "MentalistUI", "DashEffectGui", "CrystalAutoGrabBar", "VyloStealBar", "VyloTopStatus", "KYejuTopStatus",
 	"CrystalLaggerGUI", "CrystalMobileUI",
 	"CrystalEnemyWidget",
 	}
@@ -1733,7 +1733,7 @@ toggleDefaults["Optimizer"] = true
 	local coreGui = game:GetService("CoreGui")
 	local previousVynx = Player.PlayerGui:FindFirstChild("VynxGui")
 	if previousVynx then previousVynx:Destroy() end
-	local existing = Player.PlayerGui:FindFirstChild("MentalistUI") or coreGui:FindFirstChild("MentalistUI") or Player.PlayerGui:FindFirstChild("AetherHub") or coreGui:FindFirstChild("AetherHub") or Player.PlayerGui:FindFirstChild("EclipseHub") or coreGui:FindFirstChild("EclipseHub") or Player.PlayerGui:FindFirstChild("CRYSTAL_Panel") or coreGui:FindFirstChild("CRYSTAL_Panel")
+	local existing = Player.PlayerGui:FindFirstChild("MentalistUI") or coreGui:FindFirstChild("MentalistUI") or Player.PlayerGui:FindFirstChild("MoggedHub") or coreGui:FindFirstChild("MoggedHub") or Player.PlayerGui:FindFirstChild("AetherHub") or coreGui:FindFirstChild("AetherHub") or Player.PlayerGui:FindFirstChild("EclipseHub") or coreGui:FindFirstChild("EclipseHub") or Player.PlayerGui:FindFirstChild("CRYSTAL_Panel") or coreGui:FindFirstChild("CRYSTAL_Panel")
 	if existing then existing:Destroy() end
 	local ScreenGui = Instance.new("ScreenGui")
 	ScreenGui.Name = "MentalistUI"	ScreenGui.Enabled = false
